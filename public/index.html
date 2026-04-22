@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Avocat IA - Assistant Juridique Intelligent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="logo">
+          <i class="fas fa-balance-scale"></i>
+        </div>
+        <h1>Mon Avocat IA</h1>
+        <p>Votre assistant juridique disponible 24/7</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Connexion</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Mot de passe</label>
+          <input type="password" id="login-password" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="btn-primary">Se connecter</button>
+        <p class="auth-switch">Pas de compte ? <a href="#" id="show-register">Créer un compte</a></p>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <h2>Créer un compte</h2>
+        <div class="form-group">
+          <label for="register-name">Nom complet</label>
+          <input type="text" id="register-name" placeholder="Jean Dupont" required>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Mot de passe</label>
+          <input type="password" id="register-password" placeholder="6 caractères minimum" required minlength="6">
+        </div>
+        <button type="submit" class="btn-primary">Créer mon compte</button>
+        <p class="auth-switch">Déjà un compte ? <a href="#" id="show-login">Se connecter</a></p>
+        <div id="register-error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Screen -->
+  <div id="app-screen" class="screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-small">
+          <i class="fas fa-balance-scale"></i>
+          <span>Mon Avocat IA</span>
+        </div>
+        <button id="new-chat-btn" class="btn-new-chat">
+          <i class="fas fa-plus"></i> Nouvelle consultation
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="text" id="search-conversations" placeholder="Rechercher...">
+      </div>
+
+      <div class="conversations-list" id="conversations-list">
+        <!-- Conversations dynamiques -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-info" id="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span id="user-name"></span>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="Déconnexion">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Mobile header -->
+      <div class="mobile-header">
+        <button id="toggle-sidebar" class="btn-icon">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h2>Mon Avocat IA</h2>
+      </div>
+
+      <!-- Welcome Screen -->
+      <div id="welcome-screen" class="welcome">
+        <div class="welcome-content">
+          <div class="welcome-icon">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <h2>Bienvenue sur Mon Avocat IA</h2>
+          <p>Posez votre question juridique et obtenez une réponse claire et détaillée.</p>
+          
+          <div class="categories-grid">
+            <div class="category-card" data-prompt="J'ai un problème avec mon employeur concernant">
+              <i class="fas fa-briefcase"></i>
+              <h3>Droit du travail</h3>
+              <p>Licenciement, contrats, salaires...</p>
+            </div>
+            <div class="category-card" data-prompt="J'ai une question sur une situation familiale concernant">
+              <i class="fas fa-home"></i>
+              <h3>Droit de la famille</h3>
+              <p>Divorce, garde, pension...</p>
+            </div>
+            <div class="category-card" data-prompt="J'ai un litige avec mon propriétaire/locataire concernant">
+              <i class="fas fa-building"></i>
+              <h3>Droit du logement</h3>
+              <p>Bail, loyer, expulsion...</p>
+            </div>
+            <div class="category-card" data-prompt="J'ai un problème de consommation concernant">
+              <i class="fas fa-shopping-cart"></i>
+              <h3>Consommation</h3>
+              <p>Litiges, garanties, arnaques...</p>
+            </div>
+            <div class="category-card" data-prompt="Je souhaite porter plainte pour">
+              <i class="fas fa-gavel"></i>
+              <h3>Droit pénal</h3>
+              <p>Plaintes, infractions...</p>
+            </div>
+            <div class="category-card" data-prompt="J'ai une question sur la création/gestion de mon entreprise concernant">
+              <i class="fas fa-store"></i>
+              <h3>Droit des affaires</h3>
+              <p>Entreprise, contrats...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chat-messages" class="chat-messages hidden">
+        <!-- Messages dynamiques -->
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="input-container">
+          <textarea id="message-input" placeholder="Décrivez votre problème juridique..." rows="1"></textarea>
+          <button id="send-btn" class="btn-send" disabled>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <p class="disclaimer">⚖️ Les informations fournies sont à titre indicatif et ne remplacent pas un avis juridique professionnel.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
